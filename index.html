@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salão da Karen | Exclusive Boutique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #f8bbd0; 
+            --dark-pink: #f06292;
+            --gold: #d4af37;
+            --bg-light: #fffafb;
+            --text-gray: #4a4a4a;
+            --pix-color: #32bcad;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-gray);
+            margin: 0;
+            padding-bottom: 100px; 
+        }
+
+        /* ÍCONE PREMIUM REFINADO */
+        header {
+            background: white;
+            padding: 40px 20px 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--primary-pink);
+        }
+
+        .sk-icon-scene {
+            width: 130px; height: 130px; margin: 0 auto 15px auto;
+            position: relative; display: flex; align-items: center; justify-content: center;
+            perspective: 1000px;
+        }
+
+        .rotating-ring {
+            position: absolute; width: 100%; height: 100%;
+            border: 2px solid transparent; border-top-color: var(--gold); border-bottom-color: #bf953f;
+            border-radius: 50%; animation: rotateRing 5s linear infinite;
+        }
+
+        .rotating-ring:nth-child(2) {
+            width: 88%; height: 88%; border: 1px solid transparent;
+            border-left-color: #fcf6ba; border-right-color: var(--gold);
+            animation: rotateRingReverse 6s linear infinite; opacity: 0.7;
+        }
+
+        @keyframes rotateRing { from { transform: rotateX(40deg) rotateZ(0deg); } to { transform: rotateX(40deg) rotateZ(360deg); } }
+        @keyframes rotateRingReverse { from { transform: rotateX(-40deg) rotateZ(360deg); } to { transform: rotateX(-40deg) rotateZ(0deg); } }
+
+        .sk-badge-3d {
+            width: 75px; height: 75px; background: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; z-index: 5;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #fef0f5;
+        }
+
+        .sk-text-3d { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: bold; color: var(--dark-pink); text-shadow: 1px 1px 2px rgba(179, 135, 40, 0.3); letter-spacing: -1px; }
+        .k-gold { color: var(--gold) !important; font-style: italic; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--dark-pink); margin: 0; }
+        .logo span { color: var(--gold); font-style: italic; }
+
+        /* APP CARDS */
+        .app-container { padding: 15px; max-width: 500px; margin: 0 auto; }
+        .page { display: none; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: white; border-radius: 20px; padding: 22px; margin-bottom: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.03); border: 1px solid rgba(248, 187, 208, 0.2); }
+        h2 { font-family: 'Playfair Display', serif; color: var(--dark-pink); margin-top: 0; display: flex; align-items: center; justify-content: space-between; }
+
+        /* BOTÕES */
+        .btn-main {
+            background: linear-gradient(135deg, var(--dark-pink), #ff80ab);
+            color: white; border: none; width: 100%; padding: 16px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+
+        .btn-pix {
+            background: var(--pix-color); color: white; border: none; width: 100%; padding: 15px; border-radius: 12px; font-weight: 600;
+            display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+        }
+
+        /* TABELA */
+        .price-row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #fef0f5; }
+        .price-display { color: var(--gold); font-weight: 600; }
+        .price-input { width: 90px; padding: 6px; border: 1px solid var(--gold); border-radius: 8px; text-align: right; display: none; color: var(--dark-pink); }
+
+        .admin-box { display: none; background: #fff8e1; padding: 15px; border-radius: 15px; margin-bottom: 15px; border: 1px solid #ffe082; }
+
+        /* NAV */
+        .bottom-nav {
+            position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around;
+            padding: 12px 0 30px 0; box-shadow: 0 -5px 20px rgba(0,0,0,0.05); border-radius: 25px 25px 0 0; z-index: 1000;
+        }
+
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #ccc; border: none; background: none; font-size: 0.7rem; flex: 1; }
+        .nav-item.active { color: var(--dark-pink); }
+        .nav-item i { font-size: 1.3rem; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="sk-icon-scene">
+        <div class="rotating-ring"></div>
+        <div class="rotating-ring"></div>
+        <div class="sk-badge-3d">
+            <span class="sk-text-3d">S<span class="k-gold">K</span></span>
+        </div>
+    </div>
+    <div class="logo">Salão da <span>Karen</span></div>
+</header>
+
+<div class="app-container">
+    <div id="home" class="page active">
+        <div class="card">
+            <h2>✨ Agendamento</h2>
+            <select id="servico-select" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--primary-pink); margin-bottom: 15px; font-family: inherit;">
+                <option>Manicure & Pedicure</option>
+                <option>Alongamento em Fibra</option>
+                <option>Banho de Gel</option>
+                <option>Esmaltação em Gel</option>
+            </select>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <input type="date" id="data-agenda" style="flex:1; padding:10px; border-radius:8px; border:1px solid #ddd;">
+                <input type="time" id="hora-agenda" style="flex:1; padding:10px; border-radius:8px; border:1px solid #ddd;">
+            </div>
+            
+            <button id="btn-agendar-final" class="btn-main" onclick="processarAgendamento()">VERIFICAR DISPONIBILIDADE</button>
+        </div>
+
+        <div class="card" style="border: 2px dashed var(--pix-color); background: #f0fdfa; text-align: center;">
+            <h3 style="color: var(--pix-color); margin-top: 0;">Pagamento Pix</h3>
+            <button class="btn-pix" onclick="copiarPix()">
+                <i class="fa-brands fa-pix"></i> COPIAR CHAVE PIX
+            </button>
+            <p id="pix-status" style="font-size: 0.7rem; color: #666; margin-top: 8px;">Chave: 12996168711</p>
+        </div>
+    </div>
+
+    <div id="precos" class="page">
+        <div class="card">
+            <h2>Tabela de Preços <i class="fas fa-lock" onclick="abrirAdmin()" style="font-size: 0.8rem; color: #eee; cursor: pointer;"></i></h2>
+            
+            <div id="painel-karen" class="admin-box">
+                <p style="font-size: 0.75rem; font-weight: bold; margin-bottom: 10px; color: #d35400;">MODO AGENDA CHEIA:</p>
+                <button id="btn-lock-agenda" class="btn-main" style="background: #e67e22; font-size: 0.8rem;" onclick="travarAgenda()">
+                    ATIVAR BLOQUEIO DE AGENDA
+                </button>
+            </div>
+
+            <div id="tabela-full">
+                <div class="price-row"><span>Manicure</span><span class="price-display">R$ 35,00</span><input type="text" class="price-input" value="35,00"></div>
+                <div class="price-row"><span>Pedicure</span><span class="price-display">R$ 40,00</span><input type="text" class="price-input" value="40,00"></div>
+                <div class="price-row"><span>Fibra de Vidro</span><span class="price-display">R$ 160,00</span><input type="text" class="price-input" value="160,00"></div>
+                <div class="price-row"><span>Banho de Gel</span><span class="price-display">R$ 110,00</span><input type="text" class="price-input" value="110,00"></div>
+            </div>
+            <button id="btn-save" class="btn-main" style="display:none; margin-top:15px; background:var(--gold);" onclick="salvarTabela()">SALVAR PREÇOS</button>
+        </div>
+    </div>
+
+    <div id="historico" class="page">
+        <div class="card">
+            <h2>Histórico</h2>
+            <p style="text-align: center; color: #ccc;">Nenhum registro ainda.</p>
+        </div>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <button class="nav-item active" onclick="trocarAba('home', this)"><i class="fas fa-home"></i><span>Início</span></button>
+    <button class="nav-item" onclick="trocarAba('precos', this)"><i class="fas fa-tag"></i><span>Preços</span></button>
+    <button class="nav-item" onclick="trocarAba('historico', this)"><i class="fas fa-clock"></i><span>Histórico</span></button>
+    <button class="nav-item" onclick="window.open('https://wa.me/5512996168711', '_blank')"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></button>
+</nav>
+
+<script>
+    let agendaBloqueada = false;
+
+    function trocarAba(id, btn) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function copiarPix() {
+        navigator.clipboard.writeText("12996168711").then(() => {
+            const st = document.getElementById('pix-status');
+            st.innerText = "✅ COPIADO!";
+            setTimeout(() => st.innerText = "Chave: 12996168711", 2500);
+        });
+    }
+
+    // GESTÃO DA AGENDA (KAREN)
+    function abrirAdmin() {
+        if (prompt("Senha Administrativa:") === "1234") {
+            document.getElementById('painel-karen').style.display = 'block';
+            document.querySelectorAll('.price-display').forEach(d => d.style.display = 'none');
+            document.querySelectorAll('.price-input').forEach(i => i.style.display = 'block');
+            document.getElementById('btn-save').style.display = 'block';
+        }
+    }
+
+    function travarAgenda() {
+        agendaBloqueada = !agendaBloqueada;
+        const btnAgendar = document.getElementById('btn-agendar-final');
+        const btnAdmin = document.getElementById('btn-lock-agenda');
+        
+        if(agendaBloqueada) {
+            btnAgendar.innerText = "AGENDA LOTADA";
+            btnAgendar.style.background = "#bdc3c7";
+            btnAdmin.innerText = "DESATIVAR BLOQUEIO (LIBERAR)";
+            alert("Agenda BLOQUEADA para novas clientes.");
+        } else {
+            btnAgendar.innerText = "VERIFICAR DISPONIBILIDADE";
+            btnAgendar.style.background = "linear-gradient(135deg, #f06292, #ff80ab)";
+            btnAdmin.innerText = "ATIVAR BLOQUEIO DE AGENDA";
+            alert("Agenda LIBERADA com sucesso!");
+        }
+    }
+
+    function processarAgendamento() {
+        if(agendaBloqueada) {
+            alert("Agenda cheia no momento! Tente outro dia ou fale com a Karen no WhatsApp.");
+        } else {
+            alert("Solicitação enviada! Aguarde a resposta no WhatsApp.");
+        }
+    }
+
+    function salvarTabela() {
+        const displays = document.querySelectorAll('.price-display');
+        const inputs = document.querySelectorAll('.price-input');
+        inputs.forEach((inp, i) => displays[i].innerText = 'R$ ' + inp.value);
+        document.getElementById('painel-karen').style.display = 'none';
+        document.querySelectorAll('.price-display').forEach(d => d.style.display = 'block');
+        document.querySelectorAll('.price-input').forEach(i => i.style.display = 'none');
+        document.getElementById('btn-save').style.display = 'none';
+        alert("Configurações atualizadas!");
+    }
+</script>
+</body>
+</html>
